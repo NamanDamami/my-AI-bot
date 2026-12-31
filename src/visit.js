@@ -4,6 +4,7 @@ import { newActivity } from "./activity.js";
 import { openBrowser } from "./browser.js";
 import { VISIT_FOR_DAYS } from "./config.js";
 import { iso, addDays, makeData } from "./data.js";
+import { doHabits } from "./habits.js";
 import { logIn } from "./steps/login.js";
 import { addInvoices } from "./steps/invoices.js";
 import { appendTransactions, markPaid } from "./steps/visit.js";
@@ -47,6 +48,7 @@ for (const account of accounts) {
     saveAccount(account);
 
     console.log(`  Added ${news.transactions.length} transactions and ${news.invoices.length} invoices`);
+    await doHabits(bot, account, news, today);
     await checkTotals(bot, makeData(plan));
   } catch (error) {
     await bot.screenshot("error").catch(() => {});
