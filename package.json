@@ -1,0 +1,14 @@
+{
+  "name": "pravah-ai-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "new": "node --env-file-if-exists=.env src/index.js --new",
+    "plan": "node --env-file-if-exists=.env src/index.js --plan"
+  },
+  "dependencies": {
+    "playwright": "^1.66.1"
+  }
+}
