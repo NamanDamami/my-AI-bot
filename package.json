@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env src/index.js",
     "new": "node --env-file-if-exists=.env src/index.js --new",
-    "plan": "node --env-file-if-exists=.env src/index.js --plan"
+    "plan": "node --env-file-if-exists=.env src/index.js --plan",
+    "visit": "node --env-file-if-exists=.env src/visit.js"
   },
   "dependencies": {
     "playwright": "^1.66.1",
