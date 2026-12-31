@@ -5,6 +5,9 @@ import { makeAccount, newestAccount } from "./accounts.js";
 import { openBrowser } from "./browser.js";
 import { signUp } from "./steps/signup.js";
 import { logIn } from "./steps/login.js";
+import { fillSettings } from "./steps/settings.js";
+import { addTransactions } from "./steps/transactions.js";
+import { addInvoices } from "./steps/invoices.js";
 
 const planOnly = process.argv.includes("--plan");
 const makeNew = process.argv.includes("--new");
@@ -36,6 +39,15 @@ try {
 
   say("Logging in");
   await logIn(bot, account);
+
+  say("Filling in the settings");
+  await fillSettings(bot, plan);
+
+  say("Adding transactions");
+  await addTransactions(bot, data);
+
+  say("Adding invoices");
+  await addInvoices(bot, data);
 
   console.log("\nDone. Every step worked.");
 } catch (error) {
