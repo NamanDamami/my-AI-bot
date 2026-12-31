@@ -2,6 +2,9 @@
 import { inventBusiness } from "./brain.js";
 import { makeData } from "./data.js";
 import { makeAccount, newestAccount } from "./accounts.js";
+import { openBrowser } from "./browser.js";
+import { signUp } from "./steps/signup.js";
+import { logIn } from "./steps/login.js";
 
 const planOnly = process.argv.includes("--plan");
 const makeNew = process.argv.includes("--new");
@@ -21,4 +24,24 @@ console.log(`  ${plan.story}`);
 for (const problem of plan.problems) console.log(`  Problem: ${problem}`);
 console.log(`  ${data.transactions.length} transactions, ${data.invoices.length} invoices`);
 
-if (planOnly) console.log(`\n${data.transactionsCsv}\n\n${data.invoicesCsv}`);
+if (planOnly) {
+  console.log(`\n${data.transactionsCsv}\n\n${data.invoicesCsv}`);
+  process.exit(0);
+}
+
+const bot = await openBrowser();
+try {
+  say("Signing up");
+  await signUp(bot, account);
+
+  say("Logging in");
+  await logIn(bot, account);
+
+  console.log("\nDone. Every step worked.");
+} catch (error) {
+  await bot.screenshot("error").catch(() => {});
+  console.error(`\nStopped: ${error.message}\nLook at output/error.png to see the screen.`);
+  process.exitCode = 1;
+} finally {
+  await bot.close();
+}
