@@ -6,6 +6,7 @@ import { ACCOUNTS_FILE } from "./config.js";
 const accounts = fs.existsSync(ACCOUNTS_FILE) ? JSON.parse(fs.readFileSync(ACCOUNTS_FILE, "utf8")) : [];
 
 export const newestAccount = () => accounts.at(-1);
+export const allAccounts = () => accounts;
 
 // "Kesarvan Woodcraft Works" becomes "kesarvanwoodcraft".
 const slug = (text, words) => (text.toLowerCase().match(/[a-z]+/g) ?? ["owner"]).slice(0, words).join("");
