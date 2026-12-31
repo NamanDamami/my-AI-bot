@@ -8,6 +8,7 @@ import { logIn } from "./steps/login.js";
 import { fillSettings } from "./steps/settings.js";
 import { addTransactions } from "./steps/transactions.js";
 import { addInvoices } from "./steps/invoices.js";
+import { checkTotals } from "./steps/check.js";
 
 const planOnly = process.argv.includes("--plan");
 const makeNew = process.argv.includes("--new");
@@ -48,6 +49,9 @@ try {
 
   say("Adding invoices");
   await addInvoices(bot, data);
+
+  say("Checking the totals");
+  await checkTotals(bot, data);
 
   console.log("\nDone. Every step worked.");
 } catch (error) {
